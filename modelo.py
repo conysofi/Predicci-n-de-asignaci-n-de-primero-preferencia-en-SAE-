@@ -1,6 +1,6 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
+from sklearn.naive_bayes import BernoulliNB
 from sklearn.metrics import accuracy_score, classification_report
 
 print("====================================")
@@ -23,9 +23,9 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_
 
 # Entrenamiento
 print("====================================")
-print("Entrenando regresión logística")
+print("Entrenando Bernoulli Naïve Bayes")
 
-modelo = LogisticRegression(max_iter=1000)
+modelo = BernoulliNB()
 modelo.fit(X_train, y_train)
 
 # Evaluar resultados
