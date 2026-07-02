@@ -42,3 +42,12 @@ print("====================================")
 print("\nReporte de Clasificación:")
 print(classification_report(y_test, predicciones))
 print("====================================")
+
+import matplotlib.pyplot as plt
+from sklearn.metrics import ConfusionMatrixDisplay
+
+print("====================================")
+print("Matriz de confusión:")
+ConfusionMatrixDisplay.from_predictions(y_test, predicciones, cmap='Blues')
+plt.title("Matriz de Confusión - Random Forest")
+plt.show()
