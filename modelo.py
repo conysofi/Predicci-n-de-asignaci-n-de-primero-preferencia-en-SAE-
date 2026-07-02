@@ -1,6 +1,6 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report
 
 print("====================================")
@@ -23,9 +23,9 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_
 
 # Entrenamiento
 print("====================================")
-print("Entrenando Random Forest")
+print("Entrenando regresión logística")
 
-modelo = RandomForestClassifier(n_estimators=100, random_state=42)
+modelo = LogisticRegression(max_iter=1000)
 modelo.fit(X_train, y_train)
 
 # Evaluar resultados
@@ -42,12 +42,3 @@ print("====================================")
 print("\nReporte de Clasificación:")
 print(classification_report(y_test, predicciones))
 print("====================================")
-
-import matplotlib.pyplot as plt
-from sklearn.metrics import ConfusionMatrixDisplay
-
-print("====================================")
-print("Matriz de confusión:")
-ConfusionMatrixDisplay.from_predictions(y_test, predicciones, cmap='Blues')
-plt.title("Matriz de Confusión - Random Forest")
-plt.show()
