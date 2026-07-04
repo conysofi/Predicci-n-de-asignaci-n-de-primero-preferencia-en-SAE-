@@ -8,8 +8,6 @@ Cada rama del proyecto con el inicio "modelo" incluye un script de python con la
 
 El repositorio incluye la base de datos utilizada para los modelos. Los datos están extraídos desde la sección de datos abiertos del ministerio de educación.
 
-El script de modelo presente en la rama master corresponde al modelo que presentó mejor rendimiento. 
-
 ## Instrucciones de Ejecución
 Para probar los modelos, es necesario tener las siguientes librerías:
 `pip install pandas scikit-learn matplotlib`
