@@ -18,6 +18,10 @@ Luego, se ejecuta el script del modelo desde la raíz del proyecto:
 ## Rama modelo_randomforest
 Esta rama contiene exclusivamente la implementación del algoritmo Random Forest Classifier para evaluar la precisión de asignación utilizando las variables de género, prioridad y alto rendimiento.
 
+## Rama modelo_regresion
+Esta rama contiene exclusivamente la implementación del algoritmo de Regresión Lineal para evaluar la precisión de asignación utilizando las variables de género, prioridad y alto rendimiento.
 
+## Rama modelo_bernoullib
+Esta rama contiene exclusivamente la implementación del algoritmo Bernoulli Naïve Bayes para evaluar la precisión de asignación utilizando las variables de género, prioridad y alto rendimiento.
 
 
