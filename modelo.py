@@ -9,8 +9,10 @@ print("Cargando dataset")
 ruta_dataset = 'dataset_modelo.csv'
 df = pd.read_csv(ruta_dataset)
 
+df['ratio_favorable'] = (df['ratio_ingreso'] >= 0.5).astype(int)
+
 # Definir variables predictoras y objetivo
-columnas_predictoras = ['es_mujer', 'prioritario', 'alto_rendimiento'] 
+columnas_predictoras = ['es_mujer', 'prioritario', 'alto_rendimiento', 'ratio_favorable'] 
 
 X = df[columnas_predictoras].fillna(0).astype(int)
 y = df['EXITO_PRIMERA_PREF'].fillna(0).astype(int)
