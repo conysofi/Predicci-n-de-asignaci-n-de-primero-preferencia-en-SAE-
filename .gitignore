@@ -1,2 +1,6 @@
 # IGNORAR CARPETA CON BASES DE DATOS
 SAE_2025/
+
+#IGNORAR ARCHIVOS CSV GENERADOS
+resultados_regresion.csv
+coeficientes_regresion.csv  
