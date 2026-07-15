@@ -62,3 +62,18 @@ print("Importancia de variables (coeficientes estandarizados):")
 coeficientes = pd.Series(modelo.coef_[0], index=columnas_predictoras).sort_values(key=abs, ascending=False)
 print(coeficientes)
 print("====================================")
+
+#TERCER FIX DE IMPORTACIÓN
+print("====================================")
+print("Exportando resultados a CSV")
+
+resultados = pd.DataFrame({
+    'metrica': ['accuracy'],
+    'valor': [precision]
+})
+resultados.to_csv('resultados_regresion.csv', index=False)
+
+coeficientes.to_csv('coeficientes_regresion.csv', header=['coeficiente'])
+
+print("Archivos generados: resultados_regresion.csv, coeficientes_regresion.csv")
+print("====================================")
