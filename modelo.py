@@ -55,3 +55,10 @@ print("====================================")
 print("\nReporte de Clasificación:")
 print(classification_report(y_test, predicciones))
 print("====================================")
+
+#SEGUNDO FIX
+print("====================================")
+print("Importancia de variables (coeficientes estandarizados):")
+coeficientes = pd.Series(modelo.coef_[0], index=columnas_predictoras).sort_values(key=abs, ascending=False)
+print(coeficientes)
+print("====================================")
