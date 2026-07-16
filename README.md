@@ -23,7 +23,7 @@ Esta rama contiene exclusivamente la implementación del algoritmo de Regresión
 
 **Nota:** las variables predictoras se estandarizan *(StandardScaler)* antes de entrenar, ya que tenían escalas muy distintas (variables binarias 0/1 vs. *vacantes* y *total_postulantes*, que llegan a cientos). Esto permite comparar los coeficientes de forma justa y evita que la regularización penalice desproporcionadamente a las variables de escala chica.
 
-Al ejecutar el script se generan además dos archivos CSV con los resultados: *resultados_regresion.csv* (métricas del modelo) y *coeficientes_regresion.cs* (importancia de cada variable).
+Al ejecutar el script se generan además dos archivos CSV con los resultados: *resultados_regresion.csv* (con las métricas accuracy, precision y recall del modelo) y *coeficientes_regresion.csv* (importancia de cada variable).
 
 
 
