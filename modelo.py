@@ -1,9 +1,10 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, classification_report
+#Comentario pull request
+from sklearn.metrics import accuracy_score, classification_report, precision_score, recall_score
 
-#fix
+# Estandarización de variables para mejorar convergencia del modelo
 from sklearn.preprocessing import StandardScaler
 
 print("====================================")
@@ -29,7 +30,7 @@ print("Dividiendo conjunto de datos (Train/Test)")
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
 
-#FIX DE VARIABLES PREDICTORAS
+# Estandarización de variables para mejorar convergencia del modelo
 print("====================================")
 print("Estandarizando variables predictoras")
 
@@ -47,7 +48,13 @@ print("====================================")
 print("Evaluando el modelo")
 
 predicciones = modelo.predict(X_test_scaled)
+
+
+#Comentario pull request
 precision = accuracy_score(y_test, predicciones)
+precision_metric = precision_score(y_test, predicciones) 
+recall_metric = recall_score(y_test, predicciones)
+
 
 print("====================================")
 print(f"\nPrecisión (Accuracy) del modelo: {precision * 100:.2f}%")
@@ -56,20 +63,21 @@ print("\nReporte de Clasificación:")
 print(classification_report(y_test, predicciones))
 print("====================================")
 
-#SEGUNDO FIX
+# Estandarización de variables para mejorar convergencia del modelo
 print("====================================")
 print("Importancia de variables (coeficientes estandarizados):")
 coeficientes = pd.Series(modelo.coef_[0], index=columnas_predictoras).sort_values(key=abs, ascending=False)
 print(coeficientes)
 print("====================================")
 
-#TERCER FIX DE IMPORTACIÓN
+# Estandarización de variables para mejorar convergencia del modelo
 print("====================================")
 print("Exportando resultados a CSV")
 
+#Comentario pull request
 resultados = pd.DataFrame({
-    'metrica': ['accuracy'],
-    'valor': [precision]
+    'metrica': ['accuracy', 'precision', 'recall'],
+    'valor': [precision, precision_metric, recall_metric]
 })
 resultados.to_csv('resultados_regresion.csv', index=False)
 
