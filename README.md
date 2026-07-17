@@ -18,6 +18,12 @@ Luego, se ejecuta el script del modelo desde la raíz del proyecto:
 ## Rama modelo_randomforest
 Esta rama contiene exclusivamente la implementación del algoritmo Random Forest Classifier para evaluar la precisión de asignación utilizando las variables de género, prioridad y alto rendimiento.
 
+## Rama modelo_regresion
+Esta rama contiene exclusivamente la implementación del algoritmo de Regresión Logística para evaluar la precisión de asignación utilizando las variables de género, prioridad, alto rendimiento, vacantes, total de postulantes y ratio de ingreso.
+
+**Nota:** las variables predictoras se estandarizan *(StandardScaler)* antes de entrenar, ya que tenían escalas muy distintas (variables binarias 0/1 vs. *vacantes* y *total_postulantes*, que llegan a cientos). Esto permite comparar los coeficientes de forma justa y evita que la regularización penalice desproporcionadamente a las variables de escala chica.
+
+Al ejecutar el script se generan además dos archivos CSV con los resultados: *resultados_regresion.csv* (con las métricas accuracy, precision y recall del modelo) y *coeficientes_regresion.csv* (importancia de cada variable).
 
 
 
